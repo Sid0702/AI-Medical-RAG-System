@@ -15,3 +15,14 @@ __pycache__/
 .idea/
 .vscode/
 *.DS_Store
+
+# New backend: local environment, data and tool caches
+.venv/
+/data/
+*.db
+*.db-*
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+/evaluation/reports/

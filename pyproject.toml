@@ -1,0 +1,98 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-medical-rag"
+version = "0.1.0"
+description = "Evidence-grounded medical document RAG research assistant"
+readme = "readme.md"
+requires-python = ">=3.11"
+# Heavy packages sit in extras so CI and light tooling do not install PyTorch.
+dependencies = [
+  "pydantic>=2.8,<3.0",
+  "pydantic-settings>=2.4,<3.0",
+]
+
+[project.optional-dependencies]
+ingestion = [
+  "pymupdf>=1.24,<2.0",
+  "sqlalchemy>=2.0,<3.0",
+  "alembic>=1.13,<2.0",
+]
+retrieval = [
+  "sentence-transformers>=3.0,<6.0",
+  "faiss-cpu>=1.8,<2.0",
+  "numpy>=1.26,<3.0",
+]
+generation = [
+  "httpx>=0.27,<1.0",
+]
+api = [
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.30,<1.0",
+  "PyJWT[crypto]>=2.9,<3.0",
+  "pwdlib[argon2]>=0.2,<1.0",
+  "prometheus-client>=0.20,<1.0",
+]
+workflow = [
+  "langgraph>=0.2,<2.0",
+  "langchain-core>=0.3,<2.0",
+  "langgraph-checkpoint-sqlite>=2.0,<4.0",
+  "aiosqlite>=0.20,<1.0",
+]
+ocr = [
+  "pytesseract>=0.3.10,<1.0",
+  "Pillow>=10,<12",
+]
+evaluation = [
+  "ragas>=0.2,<1.0",
+  "datasets>=2.20,<4.0",
+]
+dev = [
+  "pytest>=8,<9",
+  "pytest-asyncio>=0.23,<2.0",
+  "httpx>=0.27,<1.0",
+  "ruff>=0.6,<1.0",
+  "mypy>=1.11,<2.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "backend/src"}
+
+[tool.setuptools.packages.find]
+where = ["backend/src"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend/src", "evaluation"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["backend/src", "evaluation"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+check_untyped_defs = true
+mypy_path = "backend/src"
+
+[[tool.mypy.overrides]]
+module = ["pymupdf", "faiss", "sentence_transformers"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+# Install offline RAGAS evaluation support with:
+#   python -m pip install -e ".[dev,evaluation]"
+# RAGAS is intentionally optional and must not be imported by the online chat path.
