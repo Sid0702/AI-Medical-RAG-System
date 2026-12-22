@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-book: Charter, "Bitstream Charter", Cambria, Georgia, serif;
+}
+
+:root {
+  color-scheme: light dark;
+  --page: #f4f6f7;
+  --surface: #ffffff;
+  --line: #d5dce1;
+  --ink: #16212b;
+  --muted: #53616d;
+  --accent: #0b5f6b;
+  --accent-soft: #e2eff0;
+  --on-accent: #ffffff;
+  --warn: #744600;
+  --warn-soft: #fbf1dd;
+  --bad: #9c2626;
+  --bad-soft: #f9e8e6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #10171c;
+    --surface: #182128;
+    --line: #2f3c46;
+    --ink: #e7ecf0;
+    --muted: #a0aeb9;
+    --accent: #6cc0ca;
+    --accent-soft: #17353b;
+    --on-accent: #08191c;
+    --warn: #f0c478;
+    --warn-soft: #372a12;
+    --bad: #f3a6a0;
+    --bad-soft: #3d1f1e;
+  }
+}
+
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
