@@ -3,7 +3,7 @@
 Status: approved. Phases 0 and 1 are complete except for the first CI run, which needs a push.
 Phase 2 is built and waiting for the question review.
 Phases 3, 4 and 5 are built and measured.
-Phase 6 is built and tried on this laptop; the Docker images wait for the first CI run.
+Phase 6 is built and tried on this laptop; the Docker images build and start in CI.
 Phase 1 is complete for the 15 books with usable text; the 5 OCR books are still to run.
 
 This plan delivers the system described in `PRODUCT.md`, `ARCHITECTURE.md` and
@@ -416,7 +416,7 @@ and open the cited page.
 ### Phase 6 results (23 December 2026)
 
 Start with `start.cmd` and open http://127.0.0.1:3000. Set-up steps are in
-[`TARGET_README.md`](TARGET_README.md).
+[the README](../readme.md).
 
 - *Pages:* sign-in, questions with saved conversations, documents, account, and people (for
   administrators). A citation opens the book's text beside the page image.
@@ -434,7 +434,7 @@ Start with `start.cmd` and open http://127.0.0.1:3000. Set-up steps are in
   online only when a model is missing.
 
 **Not done**
-- The Docker images have never been built: Docker does not fit on this laptop. CI builds them,
+- The complete Docker system has never run: Docker does not fit on this laptop. CI builds the images,
   runs the migrations inside the backend image and opens the sign-in page of the frontend.
 - The Streamlit app, its indexes and requirements are still here. The new interface covers
   what they do except that it searches four books so far.

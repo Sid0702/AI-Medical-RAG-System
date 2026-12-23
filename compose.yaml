@@ -1,4 +1,4 @@
-# Needs JWT_SECRET_KEY in .env. See docs/TARGET_README.md for the first start.
+# Needs JWT_SECRET_KEY in .env. See readme.md for the first start.
 name: ai-medical-rag
 
 services:

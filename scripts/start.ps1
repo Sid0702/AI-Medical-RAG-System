@@ -6,7 +6,7 @@ Set-Location $root
 $python = Join-Path $root '.venv\Scripts\python.exe'
 $node = @('D:\Tools\nodejs\node.exe', (Get-Command node -ErrorAction SilentlyContinue).Source) |
     Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
-if (-not (Test-Path $python)) { throw 'No .venv found. See "Set up" in docs/TARGET_README.md.' }
+if (-not (Test-Path $python)) { throw 'No .venv found. Follow "Setup on Windows" in readme.md.' }
 if (-not $node) { throw 'Node.js was not found.' }
 if (-not (Test-Path 'frontend\.next\standalone\server.js')) {
     throw 'The interface is not built yet. Run "npm run build" in the frontend folder.'
