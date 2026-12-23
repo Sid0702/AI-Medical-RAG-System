@@ -1,0 +1,63 @@
+# Needs JWT_SECRET_KEY in .env. See docs/TARGET_README.md for the first start.
+name: ai-medical-rag
+
+services:
+  frontend:
+    build: ./frontend
+    environment:
+      NODE_ENV: production
+    ports:
+      # The only door in, and only from this computer. Put HTTPS in front before opening it.
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}
+      ALLOWED_HOSTS: '["localhost","127.0.0.1","backend"]'
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:4b}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-250}
+    volumes:
+      - app_data:/app/data
+      - search_models:/app/models
+      - ./medical_pdfs:/app/library:ro
+    depends_on:
+      ollama:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      # The first start downloads about 180 MB of search models.
+      start_period: 180s
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:${OLLAMA_VERSION:-0.40.25}
+    environment:
+      # The engine otherwise keeps up to 8 GB of past prompts in memory.
+      LLAMA_ARG_CACHE_RAM: "0"
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  app_data:
+  search_models:
+  ollama_models:

@@ -1,0 +1,9 @@
+# Only what the backend image needs. Books, databases, models and secrets stay out.
+*
+!pyproject.toml
+!readme.md
+!alembic.ini
+!backend/src
+!backend/migrations
+**/__pycache__
+**/*.egg-info
